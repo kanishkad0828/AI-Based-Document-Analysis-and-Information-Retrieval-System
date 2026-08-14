@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+
+
+<head>
+
+<title>
+AI Document Dashboard
+</title>
+
+
+<link rel="stylesheet" href="/static/style.css">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-robot"></i>
+
+AI Document Assistant
+
+</div>
+
+
+<div class="nav-text">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Dashboard Cards -->
+
+
+<div class="dashboard-grid">
+
+
+
+<div class="info-card">
+
+
+<i class="fa-solid fa-file"></i>
+
+
+<h3>
+Document Type
+</h3>
+
+
+<p>
+{{category}}
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="info-card">
+
+
+<i class="fa-solid fa-circle-check"></i>
+
+
+<h3>
+Confidence
+</h3>
+
+
+<p>
+{{confidence}} %
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="info-card">
+
+
+<i class="fa-solid fa-brain"></i>
+
+
+<h3>
+AI Status
+</h3>
+
+
+<p>
+Completed
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Summary -->
+
+
+<div class="card">
+
+
+<h2>
+
+<i class="fa-solid fa-file-lines"></i>
+
+AI Summary
+
+</h2>
+
+
+<p>
+{{summary}}
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- Question Answer -->
+
+
+<div class="card">
+
+
+<h2>
+
+<i class="fa-solid fa-comments"></i>
+
+Ask Your Document
+
+</h2>
+
+
+
+<p>
+Search any information from your document.
+</p>
+
+
+
+
+<form action="/ask" method="POST">
+
+
+<input 
+type="text"
+name="question"
+placeholder="Example: contact number"
+required>
+
+
+<button>
+
+<i class="fa-solid fa-search"></i>
+
+Ask
+
+</button>
+
+
+</form>
+
+
+
+
+{% if answer %}
+
+
+<div class="answer">
+
+
+<h3>
+Answer
+</h3>
+
+
+<p>
+{{answer}}
+</p>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Extracted Text -->
+
+
+<div class="card">
+
+
+<h2>
+
+<i class="fa-solid fa-file-code"></i>
+
+Extracted Document Text
+
+</h2>
+
+
+<div class="text-box">
+
+{{document_text}}
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+</body>
+
+</html>

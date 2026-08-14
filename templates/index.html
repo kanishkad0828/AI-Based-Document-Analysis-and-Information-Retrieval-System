@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+AI Document Intelligence Assistant
+</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+<div class="logo">
+<i class="fa-solid fa-robot"></i>
+AI Document Assistant
+</div>
+
+
+<div class="nav-text">
+<i class="fa-solid fa-brain"></i>
+AI Powered Document Processing
+</div>
+
+</div>
+
+
+
+
+<!-- Upload Card -->
+
+<div class="card upload-card">
+
+
+<i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+
+
+<h1>
+Upload Your Document
+</h1>
+
+
+<p>
+Upload Resume, Invoice, Contract or Report.
+<br>
+AI will analyze and extract important information.
+</p>
+
+
+
+
+<form action="/upload" method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
+
+
+
+<input type="file" name="file" required>
+
+
+<br><br>
+
+
+<button type="submit">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+Analyze Document
+
+</button>
+
+
+</form>
+
+
+
+
+<div id="loader">
+
+<i class="fa-solid fa-spinner fa-spin"></i>
+
+Processing document with AI...
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Features -->
+
+
+<div class="dashboard-grid">
+
+
+<div class="info-card">
+
+<i class="fa-solid fa-file-circle-check"></i>
+
+<h3>
+Smart Classification
+</h3>
+
+<p>
+Automatically identifies document type.
+</p>
+
+</div>
+
+
+
+
+<div class="info-card">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<h3>
+Information Extraction
+</h3>
+
+<p>
+Find required information instantly.
+</p>
+
+</div>
+
+
+
+
+
+<div class="info-card">
+
+<i class="fa-solid fa-robot"></i>
+
+<h3>
+AI Assistant
+</h3>
+
+<p>
+Ask questions from your document.
+</p>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function showLoader(){
+
+document.getElementById("loader").style.display="block";
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
