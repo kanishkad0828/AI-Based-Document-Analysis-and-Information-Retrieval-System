@@ -140,4 +140,4 @@ A 2-minute demonstration of the AI Document Intelligence Assistant is available 
 **Kanishka D**
 
 - LinkedIn: www.linkedin.com/in/kanishka-d-ra2357
-- Resume: https://drive.google.com/file/d/1TidQVbkmW8GuI6tOFEi9Sl_9WPf8GCh7/view?usp=drivesdk
+- Resume: https://drive.google.com/file/d/182E8iQb23c4FCrX0fcVcWO7IlY6qa50S/view?usp=sharing
