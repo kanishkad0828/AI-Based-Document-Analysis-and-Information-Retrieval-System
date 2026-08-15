@@ -95,7 +95,7 @@ AI Processing Engine
 
 ↓
 
-Classification + Summary + Information Extraction
+Classification + Summary + Information Extraction + QA Engine
 
 ↓
 
