@@ -1,4 +1,4 @@
-# AI Document Intelligence Assistant
+# AI-Based Document Analysis and Information Retrieval System
 
 
 ## Overview
