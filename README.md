@@ -107,3 +107,37 @@ Dashboard Output
 
 
 Install dependencies:
+
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Document Q&A
+![Document Q&A](screenshots/qa.png)
+
+---
+
+## Project Architecture
+
+![Project Architecture](docs/architecture.jpeg)
+
+---
+
+## Demo
+
+A 2-minute demonstration of the AI Document Intelligence Assistant is available below.
+
+[Watch Demo Video](demo/demo.mp4)
+
+---
+
+## Author
+
+**Kanishka D**
+
+- LinkedIn: www.linkedin.com/in/kanishka-d-ra2357
+- Resume: https://drive.google.com/file/d/1TidQVbkmW8GuI6tOFEi9Sl_9WPf8GCh7/view?usp=drivesdk
