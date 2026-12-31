@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% set active_page = "summary" %}
+
+{% block title %}
+Document Summary
+{% endblock %}
+
+{% block breadcrumb %}
+Document summary
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<section class="overview-section">
+
+    <div class="document-header">
+
+        <div>
+
+            <div class="section-eyebrow">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                DOCUMENT INTELLIGENCE
+
+            </div>
+
+            <h1>Document summary</h1>
+
+            <p>
+                Understand your document through
+                AI-generated insights and key information.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('dashboard', document_id=document_id) }}"
+           class="new-document-button">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to overview
+
+        </a>
+
+    </div>
+
+
+    <!-- DOCUMENT INFORMATION -->
+
+    <div class="document-banner">
+
+        <div class="document-banner-icon">
+
+            <i class="fa-solid fa-file-lines"></i>
+
+        </div>
+
+        <div class="document-banner-details">
+
+            <h3>{{ filename }}</h3>
+
+            <p>AI-generated document summary</p>
+
+        </div>
+
+        <div class="document-status">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            Completed
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DOCUMENT SUMMARY -->
+
+<section class="workspace-card summary-panel dedicated-summary-panel"
+         id="summary-section">
+
+    <div class="card-heading">
+
+        <div class="card-heading-icon">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+        </div>
+
+        <div>
+
+            <h2>Summary</h2>
+
+            <p>
+                Key insights generated from
+                your uploaded document.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- AI-GENERATED SUMMARY -->
+
+    <div class="summary-content"
+         id="summaryContent">{{ summary }}</div>
+
+</section>
+
+
+<!-- AI DISCLAIMER -->
+
+<div class="ai-disclaimer">
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    AI-generated summaries may contain errors.
+    Verify important information with the
+    original document.
+
+</div>
+
+{% endblock %}

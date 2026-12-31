@@ -1,292 +1,290 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
+{% set active_page = "overview" %}
 
-<head>
+{% block title %}
+Document Overview
+{% endblock %}
 
-<title>
-AI Document Dashboard
-</title>
+{% block breadcrumb %}
+Document overview
+{% endblock %}
 
+{% block content %}
 
-<link rel="stylesheet" href="/static/style.css">
+<section id="overview-section"
+         class="overview-section">
 
+    <!-- DOCUMENT HEADER -->
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <div class="document-header">
 
+        <div>
 
-</head>
+            <div class="section-eyebrow">
 
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
 
+                DOCUMENT INTELLIGENCE
 
-<body>
+            </div>
 
+            <h1>Document overview</h1>
 
-<div class="container">
+            <p>
+                Your document has been successfully analyzed.
+                Explore its insights and interact with the AI assistant.
+            </p>
 
+        </div>
 
+        <a href="{{ url_for('home') }}#upload-section"
+           class="new-document-button">
 
-<!-- Navbar -->
+            <i class="fa-solid fa-plus"></i>
 
-<div class="navbar">
+            New document
 
+        </a>
 
-<div class="logo">
+    </div>
 
-<i class="fa-solid fa-robot"></i>
 
-AI Document Assistant
+    <!-- UPLOADED DOCUMENT INFORMATION -->
 
-</div>
+    <div class="document-banner">
 
+        <div class="document-banner-icon">
 
-<div class="nav-text">
+            <i class="fa-solid fa-file-lines"></i>
 
-<i class="fa-solid fa-chart-line"></i>
+        </div>
 
-Dashboard
+        <div class="document-banner-details">
 
-</div>
+            <h3>{{ filename }}</h3>
 
+            <p>Document processed successfully</p>
 
-</div>
+        </div>
 
+        <div class="document-status">
 
+            <i class="fa-solid fa-circle-check"></i>
 
+            Completed
 
+        </div>
 
+    </div>
 
 
-<!-- Dashboard Cards -->
+    <!-- ANALYSIS CARDS -->
 
+    <div class="analysis-grid overview-analysis-grid">
 
-<div class="dashboard-grid">
+        <!-- DOCUMENT TYPE -->
 
+        <article class="analysis-card">
 
+            <div class="analysis-icon blue-icon">
 
-<div class="info-card">
+                <i class="fa-solid fa-file-circle-check"></i>
 
+            </div>
 
-<i class="fa-solid fa-file"></i>
+            <span class="analysis-label">
+                Document type
+            </span>
 
+            <h3>{{ category }}</h3>
 
-<h3>
-Document Type
-</h3>
+            <small>
+                Automatic classification
+            </small>
 
+        </article>
 
-<p>
-{{category}}
-</p>
 
+        <!-- CLASSIFICATION CERTAINTY -->
 
-</div>
+        <article class="analysis-card">
 
+            <div class="analysis-icon green-icon">
 
+                <i class="fa-solid fa-chart-simple"></i>
 
+            </div>
 
+            <span class="analysis-label">
+                Classification certainty
+            </span>
 
+            <h3>{{ confidence }}</h3>
 
-<div class="info-card">
+            <small>
+                AI-estimated certainty
+            </small>
 
+        </article>
 
-<i class="fa-solid fa-circle-check"></i>
 
+        <!-- AI ENGINE -->
 
-<h3>
-Confidence
-</h3>
+        <article class="analysis-card">
 
+            <div class="analysis-icon purple-icon">
 
-<p>
-{{confidence}} %
-</p>
+                <i class="fa-solid fa-brain"></i>
 
+            </div>
 
-</div>
+            <span class="analysis-label">
+                AI engine
+            </span>
 
+            <h3>Gemini</h3>
 
+            <small>
+                Intelligent document analysis
+            </small>
 
+        </article>
 
 
+        <!-- ANALYSIS STATUS -->
 
+        <article class="analysis-card">
 
-<div class="info-card">
+            <div class="analysis-icon green-icon">
 
+                <i class="fa-solid fa-circle-check"></i>
 
-<i class="fa-solid fa-brain"></i>
+            </div>
 
+            <span class="analysis-label">
+                Analysis status
+            </span>
 
-<h3>
-AI Status
-</h3>
+            <h3>Completed</h3>
 
+            <small>
+                Ready for exploration
+            </small>
 
-<p>
-Completed
-</p>
+        </article>
 
+    </div>
 
-</div>
+</section>
 
 
+<!-- EXPLORE DOCUMENT -->
 
+<section class="workspace-card explore-panel">
 
-</div>
+    <div class="card-heading">
 
+        <div class="card-heading-icon">
 
+            <i class="fa-solid fa-compass"></i>
 
+        </div>
 
+        <div>
 
+            <h2>Explore your document</h2>
 
+            <p>
+                Choose a workspace to continue.
+            </p>
 
+        </div>
 
+    </div>
 
-<!-- Summary -->
 
+    <div class="explore-grid">
 
-<div class="card">
+        <!-- SUMMARY PAGE -->
 
+        <a href="{{ url_for('document_summary', document_id=document_id) }}"
+           class="explore-card">
 
-<h2>
+            <div class="explore-icon">
 
-<i class="fa-solid fa-file-lines"></i>
+                <i class="fa-solid fa-align-left"></i>
 
-AI Summary
+            </div>
 
-</h2>
+            <div class="explore-details">
 
+                <h3>Document summary</h3>
 
-<p>
-{{summary}}
-</p>
+                <p>
+                    Read AI-generated insights and key information.
+                </p>
 
+            </div>
 
-</div>
+            <i class="fa-solid fa-chevron-right explore-arrow"></i>
 
+        </a>
 
 
+        <!-- CHAT PAGE -->
 
+        <a href="{{ url_for('document_chat', document_id=document_id) }}"
+           class="explore-card">
 
+            <div class="explore-icon">
 
+                <i class="fa-solid fa-comments"></i>
 
+            </div>
 
+            <div class="explore-details">
 
+                <h3>Document chat</h3>
 
-<!-- Question Answer -->
+                <p>
+                    Ask questions and interact with your document.
+                </p>
 
+            </div>
 
-<div class="card">
+            <i class="fa-solid fa-chevron-right explore-arrow"></i>
 
+        </a>
 
-<h2>
 
-<i class="fa-solid fa-comments"></i>
+        <!-- EXTRACTED TEXT PAGE -->
 
-Ask Your Document
+        <a href="{{ url_for('document_extracted_text', document_id=document_id) }}"
+           class="explore-card">
 
-</h2>
+            <div class="explore-icon">
 
+                <i class="fa-solid fa-file-lines"></i>
 
+            </div>
 
-<p>
-Search any information from your document.
-</p>
+            <div class="explore-details">
 
+                <h3>Extracted text</h3>
 
+                <p>
+                    View and copy the original extracted content.
+                </p>
 
+            </div>
 
-<form action="/ask" method="POST">
+            <i class="fa-solid fa-chevron-right explore-arrow"></i>
 
+        </a>
 
-<input 
-type="text"
-name="question"
-placeholder="Example: contact number"
-required>
+    </div>
 
+</section>
 
-<button>
-
-<i class="fa-solid fa-search"></i>
-
-Ask
-
-</button>
-
-
-</form>
-
-
-
-
-{% if answer %}
-
-
-<div class="answer">
-
-
-<h3>
-Answer
-</h3>
-
-
-<p>
-{{answer}}
-</p>
-
-
-</div>
-
-
-{% endif %}
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- Extracted Text -->
-
-
-<div class="card">
-
-
-<h2>
-
-<i class="fa-solid fa-file-code"></i>
-
-Extracted Document Text
-
-</h2>
-
-
-<div class="text-box">
-
-{{document_text}}
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-</div>
-
-
-</body>
-
-</html>
+{% endblock %}

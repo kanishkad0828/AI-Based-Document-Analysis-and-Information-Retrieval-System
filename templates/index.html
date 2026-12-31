@@ -1,190 +1,454 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% set active_page = "upload" %}
 
-<title>
-AI Document Intelligence Assistant
-</title>
+{% block title %}
+Upload Document
+{% endblock %}
 
-<link rel="stylesheet" href="/static/style.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-</head>
+{% block breadcrumb %}
+Upload document
+{% endblock %}
 
 
-<body>
+{% block content %}
+
+<!-- WELCOME SECTION -->
+
+<section class="welcome-section">
+
+    <div class="section-eyebrow">
+
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+        AI-POWERED DOCUMENT INTELLIGENCE
+
+    </div>
+
+    <h1>
+        Welcome, {{ user_name or 'User' }}
+    </h1>
+
+    <p>
+        Turn your documents into meaningful insights
+        with intelligent analysis and AI-powered
+        conversations.
+    </p>
+
+</section>
 
 
-<div class="container">
+<!-- BACKEND MESSAGES -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div class="workspace-alert alert-{{ category }}"
+                 role="alert">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>{{ message }}</span>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
 
 
-<!-- Navbar -->
+<!-- EXISTING DOCUMENT SESSION -->
 
-<div class="navbar">
+{% if document_id %}
 
-<div class="logo">
-<i class="fa-solid fa-robot"></i>
-AI Document Assistant
+    <section class="workspace-card current-session-panel">
+
+        <div class="card-heading">
+
+            <div class="card-heading-icon">
+
+                <i class="fa-solid fa-file-circle-check"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Continue your workspace</h2>
+
+                <p>
+                    Your previously analyzed document
+                    is still available.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="document-banner">
+
+            <div class="document-banner-icon">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+            </div>
+
+            <div class="document-banner-details">
+
+                <h3>{{ filename }}</h3>
+
+                <p>Existing document session</p>
+
+            </div>
+
+            <div class="document-status">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Completed
+
+            </div>
+
+        </div>
+
+
+        <a href="{{ url_for('dashboard', document_id=document_id) }}"
+           class="new-document-button">
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+            Continue to overview
+
+        </a>
+
+    </section>
+
+{% endif %}
+
+
+<!-- DOCUMENT UPLOAD SECTION -->
+
+<section class="workspace-card upload-panel"
+         id="upload-section">
+
+    <div class="card-heading">
+
+        <div class="card-heading-icon">
+
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+        </div>
+
+        <div>
+
+            <h2>Upload a document</h2>
+
+            <p>
+                Select a PDF or Word document
+                to begin your analysis.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- NEW DOCUMENT INFORMATION -->
+
+    {% if document_id %}
+
+        <div class="workspace-alert alert-warning">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <span>
+                Successfully analyzing a new document
+                will replace your current document
+                and its conversation history.
+            </span>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- UPLOAD FORM -->
+
+    <form action="{{ url_for('upload_file') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          id="uploadForm">
+
+
+        <!-- CSRF SECURITY TOKEN -->
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token }}">
+
+
+        <!-- DRAG AND DROP AREA -->
+
+        <div class="drop-zone"
+             id="dropZone">
+
+            <div class="upload-symbol">
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+            </div>
+
+            <h3>
+                Drag and drop your document
+            </h3>
+
+            <p>
+                or browse files from your device
+            </p>
+
+
+            <!-- FILE INPUT -->
+
+            <input type="file"
+                   name="file"
+                   id="fileInput"
+                   accept=".pdf,.docx"
+                   hidden>
+
+
+            <!-- BROWSE BUTTON -->
+
+            <button type="button"
+                    class="browse-button"
+                    id="browseButton">
+
+                <i class="fa-regular fa-folder-open"></i>
+
+                Browse files
+
+            </button>
+
+
+            <span class="supported-formats">
+
+                Supported formats: PDF, DOCX
+
+            </span>
+
+        </div>
+
+
+        <!-- SELECTED FILE PREVIEW -->
+
+        <div class="file-preview"
+             id="filePreview"
+             hidden>
+
+            <div class="file-preview-icon">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+            </div>
+
+            <div class="file-preview-details">
+
+                <strong id="fileName"></strong>
+
+                <small id="fileSize"></small>
+
+            </div>
+
+
+            <!-- REMOVE FILE BUTTON -->
+
+            <button type="button"
+                    class="remove-file"
+                    id="removeFile"
+                    aria-label="Remove selected file">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- FILE VALIDATION MESSAGE -->
+
+        <div class="file-error"
+             id="fileError"
+             role="alert"
+             hidden>
+
+        </div>
+
+
+        <!-- ANALYZE BUTTON -->
+
+        <button type="submit"
+                class="analyze-button"
+                id="analyzeButton"
+                disabled>
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            Analyze document
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </form>
+
+
+    <!-- UPLOAD INFORMATION -->
+
+    <div class="upload-note">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <p>
+            Documents are processed in temporary
+            sessions. Document content may be sent
+            to the Gemini API for AI-powered
+            analysis and responses.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- APPLICATION CAPABILITIES -->
+
+<section class="capabilities-section">
+
+    <div class="section-heading">
+
+        <h2>Explore capabilities</h2>
+
+        <p>
+            Everything you need to understand
+            your documents.
+        </p>
+
+    </div>
+
+
+    <div class="capabilities-grid">
+
+
+        <!-- SMART CLASSIFICATION -->
+
+        <article class="capability-card">
+
+            <div class="capability-icon">
+
+                <i class="fa-solid fa-file-circle-check"></i>
+
+            </div>
+
+            <h3>Smart classification</h3>
+
+            <p>
+                Automatically identify your document
+                category and its AI-estimated
+                classification certainty.
+            </p>
+
+        </article>
+
+
+        <!-- DOCUMENT SUMMARIZATION -->
+
+        <article class="capability-card">
+
+            <div class="capability-icon">
+
+                <i class="fa-solid fa-align-left"></i>
+
+            </div>
+
+            <h3>Document summary</h3>
+
+            <p>
+                Understand important information
+                without reading the entire
+                document.
+            </p>
+
+        </article>
+
+
+        <!-- CONTEXT-AWARE AI CHAT -->
+
+        <article class="capability-card">
+
+            <div class="capability-icon">
+
+                <i class="fa-solid fa-comments"></i>
+
+            </div>
+
+            <h3>Context-aware AI chat</h3>
+
+            <p>
+                Ask questions, explore information
+                and continue conversations with
+                document context.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block dialogs %}
+
+<!-- AI PROCESSING OVERLAY -->
+
+<div class="processing-overlay"
+     id="processingOverlay"
+     role="status"
+     aria-live="polite"
+     hidden>
+
+    <div class="processing-card">
+
+        <div class="processing-spinner"></div>
+
+        <h2>Analyzing your document</h2>
+
+        <p>
+            Extracting text, identifying the document
+            type, generating insights and preparing
+            your AI conversation workspace.
+        </p>
+
+
+        <!-- PROCESSING ANIMATION -->
+
+        <div class="processing-progress">
+
+            <div class="processing-progress-bar"></div>
+
+        </div>
+
+        <small>
+            Please wait while we process your document.
+        </small>
+
+    </div>
+
 </div>
 
-
-<div class="nav-text">
-<i class="fa-solid fa-brain"></i>
-AI Powered Document Processing
-</div>
-
-</div>
-
-
-
-
-<!-- Upload Card -->
-
-<div class="card upload-card">
-
-
-<i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
-
-
-<h1>
-Upload Your Document
-</h1>
-
-
-<p>
-Upload Resume, Invoice, Contract or Report.
-<br>
-AI will analyze and extract important information.
-</p>
-
-
-
-
-<form action="/upload" method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
-
-
-
-<input type="file" name="file" required>
-
-
-<br><br>
-
-
-<button type="submit">
-
-<i class="fa-solid fa-wand-magic-sparkles"></i>
-
-Analyze Document
-
-</button>
-
-
-</form>
-
-
-
-
-<div id="loader">
-
-<i class="fa-solid fa-spinner fa-spin"></i>
-
-Processing document with AI...
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-<!-- Features -->
-
-
-<div class="dashboard-grid">
-
-
-<div class="info-card">
-
-<i class="fa-solid fa-file-circle-check"></i>
-
-<h3>
-Smart Classification
-</h3>
-
-<p>
-Automatically identifies document type.
-</p>
-
-</div>
-
-
-
-
-<div class="info-card">
-
-<i class="fa-solid fa-magnifying-glass"></i>
-
-<h3>
-Information Extraction
-</h3>
-
-<p>
-Find required information instantly.
-</p>
-
-</div>
-
-
-
-
-
-<div class="info-card">
-
-<i class="fa-solid fa-robot"></i>
-
-<h3>
-AI Assistant
-</h3>
-
-<p>
-Ask questions from your document.
-</p>
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-<script>
-
-
-function showLoader(){
-
-document.getElementById("loader").style.display="block";
-
-}
-
-
-</script>
-
-
-
-</body>
-
-</html>
+{% endblock %}

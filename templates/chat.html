@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+
+{% set active_page = "chat" %}
+
+{% block title %}
+Document Chat
+{% endblock %}
+
+{% block breadcrumb %}
+Document chat
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<section class="overview-section">
+
+    <div class="document-header">
+
+        <div>
+
+            <div class="section-eyebrow">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                DOCUMENT INTELLIGENCE
+
+            </div>
+
+            <h1>Document chat</h1>
+
+            <p>
+                Explore your document through
+                intelligent conversations.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('dashboard', document_id=document_id) }}"
+           class="new-document-button">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to overview
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- AI DOCUMENT CHAT -->
+
+<section class="workspace-card chat-panel dedicated-chat-panel"
+         id="chat-section"
+         data-document-id="{{ document_id }}"
+         data-ask-url="{{ url_for('ask') }}"
+         data-clear-url="{{ url_for('clear_history') }}">
+
+    <!-- CHAT HEADER -->
+
+    <div class="chat-header">
+
+        <div class="card-heading">
+
+            <div class="card-heading-icon">
+
+                <i class="fa-solid fa-comments"></i>
+
+            </div>
+
+            <div>
+
+                <h2>AI document assistant</h2>
+
+                <p>
+                    Ask questions and continue
+                    conversations about your document.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CLEAR HISTORY BUTTON -->
+
+        <button type="button"
+                class="clear-history-button"
+                id="clearHistoryButton"
+                {% if not history %}disabled{% endif %}>
+
+            <i class="fa-regular fa-trash-can"></i>
+
+            <span>Clear history</span>
+
+        </button>
+
+    </div>
+
+
+    <!-- CHAT STATUS -->
+
+    <div class="chat-status-bar">
+
+        <div class="chat-engine">
+
+            <span class="status-dot"></span>
+
+            Gemini-powered assistant
+
+        </div>
+
+        <span class="chat-session-label">
+
+            <i class="fa-solid fa-link"></i>
+
+            Document session
+
+        </span>
+
+    </div>
+
+
+    <!-- CHAT MESSAGES -->
+
+    <div class="chat-messages"
+         id="chatMessages"
+         role="log"
+         aria-live="polite"
+         aria-relevant="additions">
+
+
+        <!-- EMPTY CHAT STATE -->
+
+        <div class="chat-empty-state"
+             id="chatEmptyState"
+             {% if history %}hidden{% endif %}>
+
+            <div class="chat-empty-icon">
+
+                <i class="fa-solid fa-robot"></i>
+
+            </div>
+
+            <h3>Start a conversation</h3>
+
+            <p>
+                Your document is ready.
+                Ask a question to explore
+                its information.
+            </p>
+
+
+            <!-- SUGGESTED QUESTIONS -->
+
+            <div class="suggested-questions">
+
+                <button type="button"
+                        class="suggestion-button"
+                        data-question="What are the main points of this document?">
+
+                    <i class="fa-solid fa-list"></i>
+
+                    Main points
+
+                </button>
+
+                <button type="button"
+                        class="suggestion-button"
+                        data-question="Explain this document in simple English.">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                    Explain simply
+
+                </button>
+
+                <button type="button"
+                        class="suggestion-button"
+                        data-question="What is the purpose of this document?">
+
+                    <i class="fa-solid fa-circle-question"></i>
+
+                    Document purpose
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXISTING CONVERSATION HISTORY -->
+
+        {% for item in history %}
+
+
+            <!-- USER MESSAGE -->
+
+            <div class="chat-message user-message">
+
+                <div class="message-avatar user-message-avatar">
+
+                    {{ (user_name or 'User')[0] | upper }}
+
+                </div>
+
+                <div class="message-body">
+
+                    <div class="message-author">
+
+                        You
+
+                    </div>
+
+                    <div class="message-bubble">
+
+                        {{ item.question }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI RESPONSE -->
+
+            <div class="chat-message ai-message">
+
+                <div class="message-avatar ai-message-avatar">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <div class="message-body">
+
+                    <div class="message-author">
+
+                        DocIntel AI
+
+                    </div>
+
+                    <div class="message-bubble">
+
+                        {{ item.answer }}
+
+                    </div>
+
+                    <div class="message-actions">
+
+                        <button type="button"
+                                class="copy-message-button"
+                                aria-label="Copy AI response">
+
+                            <i class="fa-regular fa-copy"></i>
+
+                            <span>Copy</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- AI TYPING ANIMATION -->
+
+    <div class="typing-indicator"
+         id="typingIndicator"
+         role="status"
+         hidden>
+
+        <div class="message-avatar ai-message-avatar">
+
+            <i class="fa-solid fa-robot"></i>
+
+        </div>
+
+        <div class="typing-content">
+
+            <span>DocIntel AI is thinking</span>
+
+            <div class="typing-dots">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHAT ERROR MESSAGE -->
+
+    <div class="chat-error"
+         id="chatError"
+         role="alert"
+         hidden>
+
+    </div>
+
+
+    <!-- QUESTION INPUT -->
+
+    <form class="chat-form"
+          id="chatForm">
+
+        <div class="chat-input-wrapper">
+
+            <textarea
+                id="questionInput"
+                name="question"
+                placeholder="Ask anything about your document..."
+                aria-label="Ask a question about your document"
+                rows="1"
+                maxlength="2000"
+                required></textarea>
+
+            <button type="submit"
+                    class="send-button"
+                    id="sendButton"
+                    aria-label="Send question">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+        </div>
+
+        <div class="chat-input-footer">
+
+            <span>
+                Enter to send · Shift + Enter for a new line
+            </span>
+
+            <span id="characterCount">
+
+                0 / 2000
+
+            </span>
+
+        </div>
+
+    </form>
+
+
+    <!-- AI DISCLAIMER -->
+
+    <div class="ai-disclaimer">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        AI responses may contain errors.
+        Verify important information
+        with the original document.
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block dialogs %}
+
+<!-- CLEAR HISTORY CONFIRMATION -->
+
+<dialog class="confirmation-dialog"
+        id="clearHistoryDialog"
+        aria-labelledby="clearHistoryTitle">
+
+    <div class="dialog-card">
+
+        <div class="dialog-icon">
+
+            <i class="fa-regular fa-trash-can"></i>
+
+        </div>
+
+        <h2 id="clearHistoryTitle">
+
+            Clear conversation history?
+
+        </h2>
+
+        <p>
+
+            All questions and answers for this
+            document will be removed.
+
+            Your document analysis and summary
+            will remain available.
+
+        </p>
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="dialog-cancel"
+                    id="cancelClearHistory">
+
+                Cancel
+
+            </button>
+
+            <button type="button"
+                    class="dialog-confirm"
+                    id="confirmClearHistory">
+
+                Clear history
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+{% endblock %}

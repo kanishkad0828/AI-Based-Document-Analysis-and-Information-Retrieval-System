@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token }}">
+
+    <title>
+        {% block title %}Workspace{% endblock %} | DocIntel AI
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body class="workspace-body">
+
+    <div class="workspace-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="{{ url_for('dashboard', document_id=document_id) if document_id else url_for('home') }}"
+               class="sidebar-brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <span class="brand-name">DocIntel AI</span>
+                    <small>Intelligent Workspace</small>
+                </div>
+
+            </a>
+
+            <!-- SIDEBAR NAVIGATION -->
+
+            <div class="sidebar-section">
+
+                <span class="sidebar-label">
+                    WORKSPACE
+                </span>
+
+                <nav class="sidebar-nav">
+
+                    <!-- Overview -->
+
+                    <a href="{{ url_for('dashboard', document_id=document_id) if document_id else url_for('home') }}"
+                       class="nav-item {% if active_page == 'overview' %}active{% endif %}">
+
+                        <i class="fa-solid fa-table-columns"></i>
+
+                        <span>Overview</span>
+
+                    </a>
+
+                    <!-- Upload Document -->
+
+                    <a href="{{ url_for('home') }}#upload-section"
+                       class="nav-item {% if active_page == 'upload' %}active{% endif %}">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                        <span>Upload document</span>
+
+                    </a>
+
+                    {% if document_id %}
+
+                        <!-- Document Summary -->
+
+                        <a href="{{ url_for('document_summary', document_id=document_id) }}"
+                           class="nav-item {% if active_page == 'summary' %}active{% endif %}">
+
+                            <i class="fa-solid fa-align-left"></i>
+
+                            <span>Document summary</span>
+
+                        </a>
+
+                        <!-- Document Chat -->
+
+                        <a href="{{ url_for('document_chat', document_id=document_id) }}"
+                           class="nav-item {% if active_page == 'chat' %}active{% endif %}">
+
+                            <i class="fa-solid fa-comments"></i>
+
+                            <span>Document chat</span>
+
+                        </a>
+
+                        <!-- Extracted Text -->
+
+                        <a href="{{ url_for('document_extracted_text', document_id=document_id) }}"
+                           class="nav-item {% if active_page == 'extracted' %}active{% endif %}">
+
+                            <i class="fa-solid fa-file-lines"></i>
+
+                            <span>Extracted text</span>
+
+                        </a>
+
+                    {% else %}
+
+                        <!-- Disabled Until Document Upload -->
+
+                        <span class="nav-item disabled"
+                              aria-disabled="true">
+
+                            <i class="fa-solid fa-align-left"></i>
+
+                            <span>Document summary</span>
+
+                        </span>
+
+                        <span class="nav-item disabled"
+                              aria-disabled="true">
+
+                            <i class="fa-solid fa-comments"></i>
+
+                            <span>Document chat</span>
+
+                        </span>
+
+                        <span class="nav-item disabled"
+                              aria-disabled="true">
+
+                            <i class="fa-solid fa-file-lines"></i>
+
+                            <span>Extracted text</span>
+
+                        </span>
+
+                    {% endif %}
+
+                </nav>
+
+            </div>
+
+            <!-- CURRENT DOCUMENT -->
+
+            {% if document_id and filename %}
+
+                <div class="sidebar-section">
+
+                    <span class="sidebar-label">
+                        CURRENT DOCUMENT
+                    </span>
+
+                    <div class="current-document">
+
+                        <div class="current-document-icon">
+
+                            <i class="fa-solid fa-file-lines"></i>
+
+                        </div>
+
+                        <div class="current-document-details">
+
+                            <strong title="{{ filename }}">
+                                {{ filename }}
+                            </strong>
+
+                            <small>
+
+                                <span class="status-dot"></span>
+
+                                Analysis completed
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+            <!-- USER PROFILE -->
+
+            <div class="sidebar-bottom">
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+
+                        {{ (user_name or 'User')[0] | upper }}
+
+                    </div>
+
+                    <div class="user-details">
+
+                        <strong>{{ user_name }}</strong>
+
+                        <small>{{ user_email }}</small>
+
+                    </div>
+
+                </div>
+
+                <!-- LOGOUT -->
+
+                <form action="{{ url_for('auth.logout') }}"
+                      method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    <button type="submit"
+                            class="logout-button">
+
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                        <span>Sign out</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+
+        <main class="main-workspace">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle sidebar"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div class="breadcrumb">
+
+                        <span>Workspace</span>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                        <strong>
+                            {% block breadcrumb %}
+                                Overview
+                            {% endblock %}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="workspace-status">
+
+                    <span class="status-dot"></span>
+
+                    {% if document_id %}
+                        Analysis completed
+                    {% else %}
+                        Workspace ready
+                    {% endif %}
+
+                </div>
+
+            </header>
+
+            <!-- INDIVIDUAL PAGE CONTENT -->
+
+            <div class="workspace-content">
+
+                {% block content %}
+
+                {% endblock %}
+
+                <!-- FOOTER -->
+
+                <footer class="workspace-footer">
+
+                    <span>&copy; 2026 DocIntel AI</span>
+
+                    <span>Intelligent Document Workspace</span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- PAGE-SPECIFIC DIALOGS AND OVERLAYS -->
+
+    {% block dialogs %}
+
+    {% endblock %}
+
+    <!-- NOTIFICATION -->
+
+    <div class="toast-notification"
+         id="toastNotification"
+         role="status"
+         hidden>
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <span id="toastMessage"></span>
+
+    </div>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+
+    </div>
+
+    <!-- WORKSPACE JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"
+            defer></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

@@ -8,3 +8,7 @@ uploads/
 
 .history/
 .vscode/
+*.bak
+# User authentication database
+database/users.db
+database/users.db-*

@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | DocIntel AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body class="auth-body">
+
+    <main class="auth-layout">
+
+        <!-- Left Branding Panel -->
+
+        <section class="brand-panel">
+
+            <div class="brand-logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <span>DocIntel AI</span>
+
+            </div>
+
+            <div class="brand-content">
+
+                <span class="eyebrow">
+                    AI-POWERED WORKSPACE
+                </span>
+
+                <h1>
+                    Intelligence beyond documents.
+                </h1>
+
+                <p class="brand-description">
+                    Analyze, understand and interact with
+                    your documents in one intelligent
+                    workspace.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-file-circle-check"></i>
+
+                        <div>
+                            <h3>Smart Document Analysis</h3>
+                            <p>
+                                Extract meaningful insights
+                                from your documents.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-comments"></i>
+
+                        <div>
+                            <h3>Context-Aware Conversations</h3>
+                            <p>
+                                Ask questions and explore
+                                information naturally.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <div>
+                            <h3>Private Workspace</h3>
+                            <p>
+                                Individual accounts and
+                                isolated document sessions.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="brand-footer">
+                &copy; 2026 DocIntel AI.
+                All rights reserved.
+            </footer>
+
+        </section>
+
+
+        <!-- Right Sign-In Panel -->
+
+        <section class="form-panel">
+
+            <div class="auth-form-wrapper">
+
+                <div class="form-heading">
+
+                    <span class="form-eyebrow">
+                        WELCOME BACK
+                    </span>
+
+                    <h2>Sign in to your account</h2>
+
+                    <p>
+                        Enter your credentials to access
+                        your workspace.
+                    </p>
+
+                </div>
+
+
+                <!-- Success and Error Messages -->
+
+                {% with messages =
+                    get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, message in messages %}
+
+                            <div class="alert alert-{{ category }}"
+                                 role="alert">
+
+                                <i class="fa-solid
+                                    {% if category == 'success' %}
+                                        fa-circle-check
+                                    {% else %}
+                                        fa-circle-exclamation
+                                    {% endif %}">
+                                </i>
+
+                                <span>{{ message }}</span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <!-- Login Form -->
+
+                <form action="{{ url_for('auth.login') }}"
+                      method="POST"
+                      class="auth-form"
+                      id="loginForm">
+
+                    <!-- Security Token -->
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Enter your email"
+                                   autocomplete="email"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   maxlength="128"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    id="passwordToggle"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-eye"
+                                   id="passwordIcon"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Sign-In Button -->
+
+                    <button type="submit"
+                            class="primary-button"
+                            id="loginButton">
+
+                        <span id="buttonText">
+                            Sign in
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"
+                           id="buttonIcon"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Registration Link -->
+
+                <div class="auth-switch">
+
+                    New to DocIntel AI?
+
+                    <a href="{{ url_for('auth.register') }}">
+                        Create an account
+                    </a>
+
+                </div>
+
+
+                <!-- Security Footer -->
+
+                <div class="security-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>
+                        Protected account access
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Password Visibility and Loading Animation -->
+
+    <script>
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const passwordToggle =
+            document.getElementById("passwordToggle");
+
+        const passwordIcon =
+            document.getElementById("passwordIcon");
+
+
+        passwordToggle.addEventListener("click", function () {
+
+            const isHidden =
+                passwordInput.type === "password";
+
+            passwordInput.type =
+                isHidden ? "text" : "password";
+
+            passwordIcon.className =
+                isHidden
+                ? "fa-regular fa-eye-slash"
+                : "fa-regular fa-eye";
+
+            passwordToggle.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            passwordToggle.setAttribute(
+                "aria-pressed",
+                String(isHidden)
+            );
+
+        });
+
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+
+        loginForm.addEventListener("submit", function () {
+
+            loginButton.disabled = true;
+
+            document.getElementById("buttonText")
+                .textContent = "Signing in...";
+
+            document.getElementById("buttonIcon")
+                .className = "fa-solid fa-spinner fa-spin";
+
+        });
+
+
+        window.addEventListener("pageshow", function () {
+
+            loginButton.disabled = false;
+
+            document.getElementById("buttonText")
+                .textContent = "Sign in";
+
+            document.getElementById("buttonIcon")
+                .className = "fa-solid fa-arrow-right";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
